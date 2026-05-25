@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="구로구마켓 로고">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="38%" r="72%">
+      <stop offset="0" stop-color="#ffb247"/>
+      <stop offset="0.55" stop-color="#ff9d12"/>
+      <stop offset="1" stop-color="#f4f0e8"/>
+    </radialGradient>
+    <linearGradient id="pod" x1="28" x2="132" y1="58" y2="145">
+      <stop offset="0" stop-color="#f7f5ef"/>
+      <stop offset="0.48" stop-color="#ddd8cc"/>
+      <stop offset="1" stop-color="#a9a397"/>
+    </linearGradient>
+  </defs>
+  <circle cx="80" cy="80" r="75" fill="url(#sky)" stroke="#222" stroke-width="2"/>
+  <path d="M22 61c13-26 35-39 58-39s45 13 58 39c-8-7-19-11-32-13-17-3-35-3-52 0-13 2-24 6-32 13Z" fill="#d8d4cc" stroke="#7e7a72" stroke-width="4"/>
+  <path d="M28 74c9-12 23-19 37-18 9-16 21-16 30 0 15-1 28 6 37 18-16 4-35 4-52 2-17 2-36 2-52-2Z" fill="#7ed6b2" stroke="#4e9b7d" stroke-width="3"/>
+  <ellipse cx="59" cy="75" rx="11" ry="13" fill="#171717"/>
+  <ellipse cx="101" cy="75" rx="11" ry="13" fill="#171717"/>
+  <circle cx="55" cy="70" r="3" fill="#fff"/>
+  <circle cx="97" cy="70" r="3" fill="#fff"/>
+  <path d="M68 93c8 4 16 4 24 0" fill="none" stroke="#4f816d" stroke-width="3" stroke-linecap="round"/>
+  <path d="M19 88c12 14 34 22 61 22s49-8 61-22v29c0 21-27 36-61 36s-61-15-61-36V88Z" fill="url(#pod)" stroke="#5e5a52" stroke-width="4"/>
+  <rect x="63" y="116" width="34" height="14" rx="3" fill="#f9f9f6" stroke="#4b4b4b" stroke-width="3"/>
+  <path d="M74 117v12M86 117v12" stroke="#4b4b4b" stroke-width="3"/>
+  <path d="M44 132c14 5 55 6 72-1" fill="none" stroke="#8c867b" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+</svg>

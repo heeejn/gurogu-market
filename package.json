@@ -1,0 +1,12 @@
+{
+  "name": "guro-market",
+  "version": "1.0.0",
+  "private": true,
+  "description": "구로구마켓 - 친구들과 함께 쓰는 온라인 플리마켓",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>구로구마켓</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#market" aria-label="구로구마켓 홈">
+        <img class="brand-image" src="./assets/guro-logo.webp" alt="구로구마켓 로고" />
+        <strong>구로구마켓</strong>
+      </a>
+      <div class="top-actions">
+        <button class="pill-button purple" id="profileButton" type="button">
+          <img id="headerAvatar" alt="내 프로필" />
+          <span id="headerNickname">ㅇㅇ르</span>
+        </button>
+        <button class="pill-button" id="openMyPage" type="button">
+          <span aria-hidden="true">♡</span>
+          <span id="likedCount">0</span>
+        </button>
+        <button class="pill-button sell" id="openListing" type="button">
+          <span aria-hidden="true">＋</span>
+          팔기
+        </button>
+      </div>
+    </header>
+
+    <main class="page-shell" id="market">
+      <section class="intro">
+        <p>
+          안 쓰는 물건에게 새 주인을 찾아주세요!<br />
+          뜻밖의 득템이 기다리는 구로구마켓 👀
+        </p>
+      </section>
+
+      <form class="search-row" id="searchForm">
+        <input id="searchInput" type="search" placeholder="어떤 물건을 찾고 계세요?" />
+        <button type="submit">검색</button>
+      </form>
+
+      <section class="category-row" id="categoryFilter" aria-label="카테고리">
+        <button class="active" type="button" data-category="전체">전체</button>
+        <button type="button" data-category="의류">👗 의류</button>
+        <button type="button" data-category="전자기기">📱 전자기기</button>
+        <button type="button" data-category="도서">📚 도서</button>
+        <button type="button" data-category="생활용품">🏠 생활용품</button>
+        <button type="button" data-category="취미">🎮 취미</button>
+        <button type="button" data-category="식물">🌿 식물</button>
+        <button type="button" data-category="기타">📦 기타</button>
+      </section>
+
+      <section class="toolbar" aria-label="목록 도구">
+        <h1>최근 올라온 물건</h1>
+        <div class="sort-control">
+          <label for="sortSelect">정렬</label>
+          <select id="sortSelect">
+            <option value="recent">최신순</option>
+            <option value="low">낮은 가격순</option>
+            <option value="high">높은 가격순</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="item-grid" id="itemGrid" aria-label="상품 목록"></section>
+    </main>
+
+    <dialog class="app-dialog listing-dialog" id="listingDialog">
+      <form id="listingForm" method="dialog">
+        <div class="dialog-head">
+          <h2 id="listingDialogTitle">팔 물건 올리기</h2>
+          <button class="icon-button" id="closeListing" type="button" aria-label="닫기">×</button>
+        </div>
+        <label>
+          물건 이름
+          <input name="title" required maxlength="36" placeholder="예: 에어팟 프로 2세대" />
+        </label>
+        <label>
+          가격
+          <input name="price" required type="number" min="0" step="any" inputmode="decimal" placeholder="130000" />
+        </label>
+        <label>
+          카테고리
+          <select name="category" required>
+            <option value="의류">의류</option>
+            <option value="전자기기">전자기기</option>
+            <option value="도서">도서</option>
+            <option value="생활용품">생활용품</option>
+            <option value="취미">취미</option>
+            <option value="식물">식물</option>
+            <option value="기타">기타</option>
+          </select>
+        </label>
+        <label class="file-label">
+          물건 사진 여러 장
+          <input id="listingPhotoInput" name="photos" type="file" accept="image/*" multiple />
+        </label>
+        <label>
+          설명
+          <textarea name="description" rows="4" required maxlength="160" placeholder="상태, 거래 위치, 네고 가능 여부를 적어주세요."></textarea>
+        </label>
+        <button class="primary-action" id="listingSubmitButton" type="submit">등록하기</button>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog profile-dialog" id="profileDialog">
+      <form id="profileForm" method="dialog">
+        <div class="dialog-head">
+          <h2>내 프로필</h2>
+          <button class="icon-button" id="closeProfile" type="button" aria-label="닫기">×</button>
+        </div>
+        <p class="welcome-copy" id="profileWelcome">
+          구로구 마켓에 온 것을 환영합니다.<br />
+          사용할 닉네임을 입력하고 저장해 주세요.
+        </p>
+        <div class="profile-preview">
+          <img id="profilePreview" alt="프로필 미리보기" />
+          <div>
+            <strong id="profilePreviewName">ㅇㅇ르</strong>
+            <span>닉네임과 사진은 댓글, 판매글에 보여요.</span>
+          </div>
+        </div>
+        <label>
+          닉네임
+          <input id="nicknameInput" name="nickname" required maxlength="12" placeholder="닉네임" />
+        </label>
+        <label class="file-label">
+          사진 파일 선택
+          <input id="avatarFileInput" name="avatarFile" type="file" accept="image/*" />
+        </label>
+        <button class="primary-action" type="submit">저장하기</button>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog detail-dialog" id="detailDialog">
+      <article class="detail-panel">
+        <div class="dialog-head">
+          <h2 id="detailTitle">물건 상세</h2>
+          <button class="icon-button" id="closeDetail" type="button" aria-label="닫기">×</button>
+        </div>
+        <div id="detailContent"></div>
+      </article>
+    </dialog>
+
+    <dialog class="app-dialog mypage-dialog" id="myPageDialog">
+      <section class="mypage-panel">
+        <div class="dialog-head">
+          <h2>마이페이지</h2>
+          <button class="icon-button" id="closeMyPage" type="button" aria-label="닫기">×</button>
+        </div>
+        <div class="mypage-profile">
+          <img id="myPageAvatar" alt="내 프로필" />
+          <div>
+            <strong id="myPageNickname">ㅇㅇ르</strong>
+            <span id="myPageSummary">내 거래 모아보기</span>
+          </div>
+        </div>
+        <div class="mypage-tabs" id="myPageTabs" role="tablist" aria-label="마이페이지 목록">
+          <button class="active" type="button" data-tab="listed">내가 올린 물건</button>
+          <button type="button" data-tab="bought">산 물건</button>
+          <button type="button" data-tab="liked">찜한 물건</button>
+        </div>
+        <div class="mypage-list" id="myPageList"></div>
+      </section>
+    </dialog>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
